@@ -216,11 +216,25 @@ Vous devriez voir que ces noms de domaine résolvent à l'adresse IP de `server2
 
 ## **Configurer le client DHCP pour utiliser le serveur DNS local**
 
-La première carte réseau de server1 est configurée en DHCP et obtient sa configuration à partir du client DHCP. Le client DHCP va donc créer le fichier `/etc/resolv.conf` (permet la configuration du client DNS) à chaque redémarrage du service réseau. Il faut éditer le fichier de configuration du client dhcp `/etc/dhcp/dhclient.conf` et décommenter la ligne suivante :
-
+La première carte réseau de server1 est configurée en DHCP. Sur Debian 13, le client DHCP est dhcpcd et le fichier /etc/resolv.conf est régénéré à chaque renouvellement de bail, écrasant la configuration du client DNS. Pour que server1 interroge son propre serveur DNS local, il faut forcer /etc/resolv.conf sur 127.0.0.1 puis le verrouiller.
+Éditer le fichier /etc/resolv.conf :
 ```ini
-prepend domain-name-servers 127.0.0.1;
+sudo nano /etc/resolv.conf
 ```
+Y mettre uniquement la ligne suivante :
+```ini
+nameserver 127.0.0.1
+```
+Verrouiller le fichier en immuable pour qu'il ne soit pas réécrasé au prochain bail :
+```ini
+sudo chattr +i /etc/resolv.conf
+```
+Vérifier que la configuration est bien en place :
+```ini
+cat /etc/resolv.conf
+lsattr /etc/resolv.conf
+```
+Le i doit apparaître dans les attributs, confirmant que le fichier est figé.
 
 ## **Configurer un forwarder pour résoudre des noms de domaine externes**
 
