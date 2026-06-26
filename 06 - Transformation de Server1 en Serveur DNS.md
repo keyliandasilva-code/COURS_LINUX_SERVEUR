@@ -314,6 +314,6 @@ En utilisant des enregistrements **CNAME** pour `site1`, `site2`, `site3` et `gl
 
 **Prochaines étapes :**
 
-Continuez avec l'installation des services web sur `server2`, en vous assurant que les sites sont accessibles via les noms de domaine configurés (`site1.learn-it.local`, etc.). Vérifiez également que la résolution DNS fonctionne correctement pour tous les hôtes de votre réseau.
+Continuez avec l'installation des services web sur `server2`, en vous assurant que les sites sont accessibles via les noms de domaine configurés (`site1.learn-it.local`, etc.). Vérifiez également que la résolution DNS fonctionne correctement pour tous les hôtes de votre réseau .
 
 ---
